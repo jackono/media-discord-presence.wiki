@@ -2,4 +2,5 @@
 
 Useful pages:
 
+- [Installation](Installation)
 - [Troubleshooting](Troubleshooting)
