@@ -1,1 +1,5 @@
-Welcome to the media-discord-presence wiki!
+# media-discord-presence Wiki
+
+Useful pages:
+
+- [Troubleshooting](Troubleshooting)

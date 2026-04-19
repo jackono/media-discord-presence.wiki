@@ -1,3 +1,5 @@
+# Troubleshooting
+
 ## LaunchAgent starts but crashes with `ImportError` from `media_discord_presence.py`
 
 Symptom:
@@ -52,14 +54,31 @@ tail -f ~/Library/Logs/media-discord-presence/stderr.log
 
 ## How to run manually from the repo directory
 
-With an explicit config file:
+If you already ran `./install-launch-agent.sh`, it also bootstraps a repo-local `.venv`.
+
+Run with an explicit config file:
 ```bash
-MEDIA_DISCORD_PRESENCE_CONFIG=./config.json ./.venv/bin/python -m media_discord_presence
+MEDIA_DISCORD_PRESENCE_CONFIG=./config.json PYTHONPATH=src ./.venv/bin/python -m media_discord_presence
 ```
 
 If your venv is already activated:
 ```bash
-python -m media_discord_presence
+PYTHONPATH=src python -m media_discord_presence
+```
+
+## Fresh clone says `./.venv/bin/python` does not exist
+
+Cause:
+- A repo-local `.venv` does not exist until you create it, or until `./install-launch-agent.sh` bootstraps it for you.
+
+Fix:
+```bash
+./install-launch-agent.sh
+```
+
+Then manual repo runs should work:
+```bash
+MEDIA_DISCORD_PRESENCE_CONFIG=./config.json PYTHONPATH=src ./.venv/bin/python -m media_discord_presence
 ```
 
 ## Plex token works for `/identity` but not `/status/sessions`
@@ -147,7 +166,7 @@ Check these first:
 
 If in doubt, run in the foreground first:
 ```bash
-MEDIA_DISCORD_PRESENCE_CONFIG=./config.json ./.venv/bin/python -m media_discord_presence
+MEDIA_DISCORD_PRESENCE_CONFIG=./config.json PYTHONPATH=src ./.venv/bin/python -m media_discord_presence
 ```
 
 If that works and the LaunchAgent does not, the problem is almost always the background config path or an old install layout.
