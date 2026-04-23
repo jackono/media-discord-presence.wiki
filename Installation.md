@@ -2,6 +2,38 @@
 
 This page covers the recommended install flow for macOS, Linux, and Windows.
 
+## npm CLI (macOS)
+
+You can install the packaged CLI and let it handle setup plus the LaunchAgent:
+
+```bash
+npm install -g media-discord-presence
+media-discord-presence
+```
+
+On first run, the CLI will:
+- walk through an interactive setup wizard
+- write `~/.config/media-discord-presence/config.json`
+- install the app into `~/.local/share/media-discord-presence`
+- create/start `~/Library/LaunchAgents/com.media-discord-presence.plist`
+
+Useful commands:
+```bash
+media-discord-presence setup
+media-discord-presence edit
+media-discord-presence start
+media-discord-presence stop
+media-discord-presence restart
+media-discord-presence status
+media-discord-presence foreground
+media-discord-presence uninstall
+```
+
+Notes:
+- The wizard supports arrow-key selection menus.
+- Existing configs can be edited in place with `media-discord-presence edit`.
+- Provider credentials are tested before saving.
+
 ## Before you start
 
 You need:
